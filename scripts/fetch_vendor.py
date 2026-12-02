@@ -35,6 +35,13 @@ FILES = [
         "sha256": "d41da6126760c9d66660bcc0cac8d27d221806c5e369a8036921efe68dca5376",
         "source": "kagaimiq/jl-uboot-tool (upstream repository license: MIT)",
     },
+    {
+        "name": "iis.bc",
+        "url": "https://raw.githubusercontent.com/isod89/openpocket/995c84b5df53aace5d83478e66e85b37d0fa4372/firmware/sdk/iis.bc",
+        "size": 31980,
+        "sha256": "c277873db320ce11c57ecde3301e39d330b9738d4c9423fa354fd7df53b40595",
+        "source": "JieLi AC79 SDK V1.2.0 iis.c.o via pinned OpenPocket mirror (Apache-2.0)",
+    },
 ]
 
 def main():

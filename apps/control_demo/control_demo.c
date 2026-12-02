@@ -21,7 +21,11 @@
 #define FELUCCA_CDC 1
 #define FELUCCA_OTA 0
 #define FELUCCA_USB_MANUFACTURER "miniuniverse-open"
+#ifdef MU_AUDIO_TEST
+#define FELUCCA_USB_PRODUCT "MU-AUDIO-TEST"
+#else
 #define FELUCCA_USB_PRODUCT "MU-CONTROL-01"
+#endif
 #define RING_PUBLISH() __asm__ volatile("" ::: "memory")
 #include "fm1_time.h"
 #include "fm1_sys.h"

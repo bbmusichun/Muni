@@ -1,0 +1,7 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+This copy accompanies the JieLi WL82 I2S driver bitcode (iis.bc), extracted
+from the official fw-AC79_AIoT_SDK cpu/wl82/liba/cpu.a object iis.c.o.
+The full Apache-2.0 terms are available at https://www.apache.org/licenses/LICENSE-2.0.

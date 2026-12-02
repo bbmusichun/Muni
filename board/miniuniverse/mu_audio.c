@@ -4,7 +4,7 @@
  * whose active-high amplifier-enable function is documented in docs/HARDWARE.md.
  */
 #include "mu_audio.h"
-#include "oscillator.h"
+#include "../../dsp/oscillator.h"
 #include "fm1_irq.h"
 #include "fm1_time.h"
 #include "fm1_sys.h"

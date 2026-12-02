@@ -33,17 +33,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Inspect JieLi I2S driver bitcode
-        run: python3 tools/probe_iis_sdk.py
-      - name: Build diagnostic firmware
+      - name: Build known-good control diagnostic
         run: make control_demo
-      - name: Check packaged image (dry run)
+      - name: Build Mini Universe audio test
+        run: make audio_test
+      - name: Check control image (dry run only)
         run: python3 tools/uboot_flash.py build/control_demo_apparea.bin
-      - name: Upload firmware image
+      - name: Check audio image (dry run only)
+        run: python3 tools/uboot_flash.py build/audio_test_apparea.bin
+      - name: Upload firmware images
         uses: actions/upload-artifact@v4
         with:
-          name: muni-control-demo
+          name: muni-firmware-images
           path: |
             build/control_demo.bin
             build/control_demo_apparea.bin
-            build/control_demo/symbols.txt
+            build/audio_test.bin
+            build/audio_test_apparea.bin
+            build/audio_test/symbols.txt
