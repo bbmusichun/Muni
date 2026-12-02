@@ -1,0 +1,9 @@
+.DS_Store
+build/
+vendor/*.bin
+__pycache__/
+*.pyc
+
+backups/
+
+.toolchain/
