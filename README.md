@@ -60,6 +60,10 @@ See [docs/HARDWARE.md](docs/HARDWARE.md). In brief:
 - PA9: amplifier enable (high = on);
 - PA7 and PA8 are audio pins and must never be scanned as control ADC inputs.
 
+## Platform strategy
+
+See [docs/PLATFORM-STRATEGY.md](docs/PLATFORM-STRATEGY.md) for target priority, TANK Mini compatibility rules and evidence levels.
+
 ## Next milestones
 
 | Milestone | Goal | Acceptance |
