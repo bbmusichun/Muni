@@ -38,7 +38,9 @@ extern uint32_t _data_start[], _data_end[], _data_load[], _bss_start[], _bss_end
 extern uint32_t _rt_start[], _rt_end[], _rt_load[];
 
 static struct { uint32_t magic, pending, failed; } guard __attribute__((section(".noinit")));
+#ifndef MU_AUDIO_TEST
 void fm1_alnk0_irq(void) {}
+#endif
 
 /* mkapparea.py patches this exact 32-byte field with the packaged identity. */
 static const volatile char OP_PRODUCT[32] __attribute__((used, aligned(4))) = "OP-PRODUCT:MU-CONTROL-01";
@@ -220,7 +222,7 @@ static void command(char *line)
     const char *p = line;
     int ok, ok2;
     if (word(&p, "help")) {
-        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N uboot yes reboot\r\n");
+        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ gain PCT mute on|off audio uboot yes reboot\r\n");
     } else if (word(&p, "status")) {
         cmd_status();
     } else if (word(&p, "ctl")) {
@@ -256,6 +258,29 @@ static void command(char *line)
         if (!ok) { puts_("usage: leddim 0..20  (20=100%, 1=5%)\r\n"); return; }
         led_max_duty = (uint8_t)(n > 20u ? 20u : n);
         puts_("ok\r\n");
+#ifdef MU_AUDIO_TEST
+    } else if (word(&p, "tone")) {
+        uint32_t hz = num(&p, &ok);
+        if (!ok || hz < 20u || hz > 2000u) { puts_("usage: tone 20..2000 (Hz)\\r\\n"); return; }
+        mu_audio_set_frequency(hz);
+        puts_("tone updated\\r\\n");
+    } else if (word(&p, "gain")) {
+        uint32_t pct = num(&p, &ok);
+        if (!ok || pct > 25u) { puts_("usage: gain 0..25 (percent)\\r\\n"); return; }
+        mu_audio_set_gain_percent(pct);
+        puts_("gain updated\\r\\n");
+    } else if (word(&p, "mute")) {
+        if (word(&p, "on")) mu_audio_set_mute(1);
+        else if (word(&p, "off")) mu_audio_set_mute(0);
+        else { puts_("usage: mute on|off\\r\\n"); return; }
+        puts_("ok\\r\\n");
+    } else if (word(&p, "audio")) {
+        putn("audio_ready=", (uint32_t)mu_audio_ready());
+        putn(" out_blocks=", mu_audio_output_blocks());
+        putn(" in_blocks=", mu_audio_input_blocks());
+        putn(" in_peak=", mu_audio_input_peak());
+        puts_("\\r\\n");
+#endif
     } else if (word(&p, "uboot")) {
         if (!word(&p, "yes")) { puts_("usage: uboot yes\r\n"); return; }
         puts_("UBOOT\r\n");
@@ -327,12 +352,21 @@ static void app_main(void)
     uint32_t boots_ok = 0;
     mu_ctl_init(FM1_ADC_CON(4, 4));
     usb_start();
+#ifdef MU_AUDIO_TEST
+    {
+        int ar = mu_audio_init();
+        puts_(ar == 0 ? "audio init ok\\r\\n" : "audio init failed\\r\\n");
+    }
+#endif
     fm1_timer5_start(isr_timer5, 4);
     fm1_irq_enable_all();
     for (;;) {
         uint32_t now = fm1_ms;
         fm1_wdt_feed();
         usb_retry(now);
+#ifdef MU_AUDIO_TEST
+        mu_audio_poll(now);
+#endif
         if (usb.uboot_req) {
             usb.uboot_req = 0;
             usb_detach();
