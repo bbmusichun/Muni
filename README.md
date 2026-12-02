@@ -5,7 +5,7 @@ Unofficial open firmware for the M-VAVE Mini Universe / DIG-REVERB
 
 ## Current build status
 
-<badge>Build-tested</badge> The repository now contains a separate
+**Build-tested.** The repository now contains a separate
 `audio_test` firmware target. GitHub Actions successfully:
 - ran the portable DSP and control/packaging host tests;
 - cross-compiled the Mini Universe control diagnostic;
