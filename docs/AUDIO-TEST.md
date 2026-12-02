@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This build checks the Mini Universe audio path and provides an monophonic bass-to-synth test. The internal voice is a band-limited saw,
+This build checks the Mini Universe audio path and provides a monophonic bass-to-synth test. The internal voice is a band-limited saw,
 one-pole low-pass filter and attack/decay/sustain/release envelope; it is an
 MVP voice, not a finished multi-voice instrument.
 
@@ -70,7 +70,7 @@ console. Available commands:
 2. Connect the pedal output to a monitor at very low volume. The 440 Hz
    reference tone should be audible.
 3. Apply a low-level bass signal to the input. `in_peak` should respond.
-4. Send `mode track` and pluck the open low E string. Expect
+4. Send `mode synth` and pluck the open low E string. Expect
    `pitch_valid=1`, `pitch_mHz` near `41200`, and a high confidence value.
    The synthesized bass voice should follow the detected pitch; it should fade out after the string is muted.
 5. Send `mode tone` to return to the fixed reference tone.

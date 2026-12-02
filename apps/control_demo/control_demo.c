@@ -227,7 +227,7 @@ static void command(char *line)
     int ok, ok2;
     if (word(&p, "help")) {
         #ifdef MU_AUDIO_TEST
-        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ mode tone|track gain PCT mute on|off audio uboot yes reboot\r\n");
+        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ mode tone|synth|track gain PCT mute on|off audio uboot yes reboot\r\n");
 #else
         puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N uboot yes reboot\\r\\n");
 #endif
@@ -274,8 +274,8 @@ static void command(char *line)
         puts_("tone updated\r\n");
     } else if (word(&p, "mode")) {
         if (word(&p, "tone")) mu_audio_set_track_mode(0);
-        else if (word(&p, "track")) mu_audio_set_track_mode(1);
-        else { puts_("usage: mode tone|track\r\n"); return; }
+        else if (word(&p, "synth") || word(&p, "track")) mu_audio_set_track_mode(1);
+        else { puts_("usage: mode tone|synth\r\n"); return; }
         puts_("ok\r\n");
     } else if (word(&p, "gain")) {
         uint32_t pct = num(&p, &ok);
