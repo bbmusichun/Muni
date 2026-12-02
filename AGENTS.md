@@ -28,4 +28,5 @@ Do not claim audio output, codec compatibility, USB host operation or MIDI routi
 - make dsp-test: host oscillator tests.
 - make test: DSP, controls and app-packaging tests.
 - make control_demo: cross-build the known diagnostic app with the pinned open toolchain.
+- make audio_test: cross-build the I2S audio test using the pinned JieLi SDK bitcode.
 - Keep generated build/, vendor/ and .toolchain/ out of Git.

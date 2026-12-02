@@ -1,21 +1,21 @@
 # Build and test evidence
 
-## CI run
+## Latest CI run
 
-- Workflow: [Muni CI run 46870816732](https://github.com/bbmusichun/Muni/actions/runs/46870816732)
-- Commit tested: `394064e93a146402640656161a510ba8c6e3d0ae`
+- Workflow: [Muni CI run 46871191362](https://github.com/bbmusichun/Muni/actions/runs/46871191362)
+- Commit tested: `1d71893888b0665571897e17956e97c500ed72d7`
 - Overall result: success
 - Host tests: success
 - Firmware build: success
 - UBOOT image checks: dry-run success for both images
-- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46870816732/artifacts/15595929638)
+- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46871191362/artifacts/15597684379)
 
 ## Audio test image
 
-- Raw `audio_test.bin`: 15,900 bytes
+- Raw `audio_test.bin`: 15,952 bytes
 - Packaged `audio_test_apparea.bin`: 647,168 bytes (158 x 4 KiB sectors)
 - Packaged SHA-256:
-  `2092daa69b2abcd0b525bd7aa7dace94d68b93bfa8b0c233ad4a9100496e9e22`
+  `d2d887cf4ea96265d861c35c61151143459ef7015db710ce8493a91043e01320`
 - Allowed write window if later authorized:
   `[0x4000, 0xA2000)`
 - Dry-run output: image and pinned loader checks passed.
