@@ -12,20 +12,26 @@ hardware validation and release decisions are driven by this device first.
 
 Do not divert the Mini Universe release path to porting another device.
 
-## Mini Universe first
+## Mini Universe first — synth bass is the sole active goal
 
-The immediate release path remains:
+The first deliverable is a working standalone bass-to-synth instrument on the
+Mini Universe: bass guitar input -> reliable monophonic pitch tracking ->
+internal bass synthesizer -> Mini Universe audio output.
 
-- M1: audible, clean reference tone on the physical Mini Universe.
-- M2: prove input capture and input-level telemetry on the physical Mini Universe.
-- M3: validate monophonic bass pitch tracking, especially low E1, on the pedal.
-- M4: pitch-to-sine operation on the pedal.
-- M5: replace the sine test voice with a richer internal synth.
-- M6: evaluate USB-MIDI output to an external FM-1, and later effects/routing.
+The delivery gates are defined in [SYNTH-BASS-MVP.md](SYNTH-BASS-MVP.md):
+SB0 audio-path proof, SB1 live pitch tracking, SB2 internal synth-bass voice,
+and SB3 standalone usable MVP.
 
-A host test or target build is not a hardware test. A milestone is not complete
-until the relevant test is observed on the physical Mini Universe and recorded
-with the firmware hash, test setup and result.
+Until SB3 passes physical-device acceptance:
+- do not port TANK Mini firmware;
+- do not add FM-1 USB-MIDI integration;
+- do not add IRBox or convolution integration;
+- do not divert work into broad effects, Bluetooth, editors or preset browsers.
+
+The other devices remain research references only. A host test or target build
+is not a hardware test. A milestone is complete only after the relevant test
+is observed on the physical Mini Universe and recorded with firmware hash,
+test setup and result.
 
 ## TANK Mini as the second platform
 

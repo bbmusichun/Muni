@@ -64,15 +64,18 @@ See [docs/HARDWARE.md](docs/HARDWARE.md). In brief:
 
 See [docs/PLATFORM-STRATEGY.md](docs/PLATFORM-STRATEGY.md) for target priority, TANK Mini compatibility rules and evidence levels.
 
-## Next milestones
+## Primary deliverable: Mini Universe synth bass
 
-| Milestone | Goal | Acceptance |
-|---|---|---|
-| M1 | Audio test on Mini Universe | audible clean tone; output callback counter advances |
-| M2 | Bass input and pitch tracking | PA8 input and low-E tracking validated on the physical pedal |
-| M3 | Pitch-to-sine | detected bass pitch controls the output oscillator on hardware |
-| M4 | Synth engine | replace the reference sine with richer sound generation |
-| M5 | Effects and routing | resource-budgeted DSP blocks and USB/MIDI integration |
+The only active delivery target is a working bass-to-synth instrument on the
+physical Mini Universe: bass guitar input -> pitch tracking -> internal synth
+voice -> Mini Universe audio output.
+
+See [docs/SYNTH-BASS-MVP.md](docs/SYNTH-BASS-MVP.md) for scope, milestones and
+acceptance tests. The fixed sine audio test is only a diagnostic stepping stone;
+it is not the finished synth-bass sound.
+
+TANK Mini, FM-1 and IRBox work is deferred from the active implementation path
+until the standalone Mini Universe synth-bass MVP passes its physical tests.
 
 ## Safety
 
