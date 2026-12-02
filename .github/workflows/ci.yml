@@ -1,0 +1,39 @@
+name: Muni CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Portable DSP tests
+        run: make dsp-test
+      - name: Control and packaging tests
+        run: make test
+
+  firmware-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build diagnostic firmware
+        run: make control_demo
+      - name: Check packaged image (dry run)
+        run: python3 tools/uboot_flash.py build/control_demo_apparea.bin
