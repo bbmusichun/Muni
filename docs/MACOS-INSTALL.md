@@ -90,15 +90,17 @@ system_profiler SPUSBDataType
 If macOS says the disk is unreadable, choose **Ignore**. Never initialise,
 erase or format it.
 
-The repository has a read-only USB open/probe command:
+**macOS SCSI caveat:** another AC791N/WL82 recovery project reports that the
+current macOS mass-storage driver can prevent a userland `libusb_claim_interface`,
+even with sudo. This exact Mini Universe/Mac combination has not been tested.
+Do not assume sudo will solve it, and do not disable SIP or unload system
+drivers. The Muni `tools/uboot_probe.py` is a direct libusb claimant; use it
+only as a diagnostic attempt after the device is visibly in UBOOT. If it fails
+to claim the interface, stop and preserve the exact error. A serial RP2040
+bridge is a candidate alternative, but the available FM-1 Transporter is not
+a drop-in Muni flasher because its flash range and package checks are FM-1-specific.
 
-```sh
-sudo python3 tools/uboot_probe.py
-```
-
-It should print `UBOOT device open`. This opens/claims the USB interface but
-does not upload a loader or write flash. If it reports access/device errors,
-stop and preserve the exact output.
+See [UBOOT-ENTRY-RESEARCH.md](UBOOT-ENTRY-RESEARCH.md) for the GitHub research.
 
 **Important first-install gate:** the Muni CDC command `uboot yes` and the
 5-second footswitch hold are implemented in Muni firmware. They are not a
