@@ -226,7 +226,11 @@ static void command(char *line)
     const char *p = line;
     int ok, ok2;
     if (word(&p, "help")) {
-        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ gain PCT mute on|off audio uboot yes reboot\r\n");
+        #ifdef MU_AUDIO_TEST
+        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ gain PCT mute on|off audio uboot yes reboot\\r\\n");
+#else
+        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N uboot yes reboot\\r\\n");
+#endif
     } else if (word(&p, "status")) {
         cmd_status();
     } else if (word(&p, "ctl")) {
