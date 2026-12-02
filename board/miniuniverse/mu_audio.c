@@ -6,6 +6,7 @@
 #include "mu_audio.h"
 #include "../../dsp/oscillator.h"
 #include "../../dsp/pitch_yin.h"
+#include "../../dsp/synth_bass.h"
 #include "fm1_irq.h"
 #include "fm1_time.h"
 #include "fm1_sys.h"
@@ -123,6 +124,7 @@ int syscfg_write(uint16_t id, void *buf, uint16_t len)
 
 static struct iis_platform_data g_iis;
 static muni_osc_t g_osc;
+static muni_bass_t g_bass;
 static muni_pitch_yin_t g_pitch;
 static int16_t g_pitch_window[MUNI_PITCH_WINDOW];
 static volatile uint32_t g_pitch_frequency_millihz, g_pitch_confidence;
@@ -132,6 +134,7 @@ static int32_t g_decim_sum;
 static uint32_t g_pitch_next_block;
 static volatile uint32_t g_out_blocks, g_in_blocks, g_in_peak;
 static volatile uint8_t g_ready, g_muted, g_amp_enabled;
+static volatile uint16_t g_bass_gain_q15 = 1024u;
 static volatile uint32_t g_amp_enable_at;
 
 static void mu_iis_output(void *priv, uint8_t *data, int len, uint8_t channel)
@@ -142,7 +145,12 @@ static void mu_iis_output(void *priv, uint8_t *data, int len, uint8_t channel)
     uint32_t frames = (uint32_t)len / 8u;
     for (uint32_t i = 0; i < frames; ++i) {
         int16_t q15 = 0;
-        if (!g_muted) muni_osc_process_mono(&g_osc, &q15, 1u);
+        if (!g_muted) {
+            if (g_track_mode) {
+                muni_bass_process(&g_bass, &q15, 1u);
+                q15 = (int16_t)(((int32_t)q15 * g_bass_gain_q15) >> 15);
+            } else muni_osc_process_mono(&g_osc, &q15, 1u);
+        }
         int32_t q23 = (int32_t)q15 * 256;
         dst[2u * i] = q23;
         dst[2u * i + 1u] = q23;
@@ -181,6 +189,7 @@ int mu_audio_init(void)
     *pa_die |= MU_PA9_BIT;
 
     muni_osc_init(&g_osc, MU_IIS_RATE);
+    muni_bass_init(&g_bass, MU_IIS_RATE);
     muni_pitch_yin_init(&g_pitch);
     g_pitch_next_block = 16u;
     muni_osc_set_frequency_millihz(&g_osc, 440000u);
@@ -240,16 +249,19 @@ void mu_audio_poll(uint32_t now_ms)
                 g_pitch_frequency_millihz +=
                     ((int32_t)detected - (int32_t)g_pitch_frequency_millihz) / 2;
             g_pitch_confidence = confidence;
+            if (!g_pitch_valid)
+                muni_bass_note_on(&g_bass, g_pitch_frequency_millihz);
+            else
+                muni_bass_set_frequency_millihz(&g_bass, g_pitch_frequency_millihz);
             g_pitch_valid = 1u;
             g_pitch_invalid = 0u;
             g_muted = 0u;
-            muni_osc_set_frequency_millihz(&g_osc, g_pitch_frequency_millihz);
         } else {
             if (g_pitch_invalid < 255u) g_pitch_invalid++;
             if (g_pitch_invalid >= 3u) {
+                if (g_pitch_valid) muni_bass_note_off(&g_bass);
                 g_pitch_valid = 0u;
                 g_pitch_confidence = 0u;
-                g_muted = 1u;
             }
         }
     }
@@ -263,6 +275,7 @@ void mu_audio_set_frequency(uint32_t hz)
     g_pitch_frequency_millihz = 0u;
     g_pitch_confidence = 0u;
     g_muted = 0u;
+    muni_bass_note_off(&g_bass);
     muni_osc_set_frequency_millihz(&g_osc, hz * 1000u);
 }
 void mu_audio_set_track_mode(int track)
@@ -274,8 +287,10 @@ void mu_audio_set_track_mode(int track)
     g_pitch_confidence = 0u;
     g_pitch_next_block = g_in_blocks + 16u;
     if (g_track_mode) {
-        g_muted = 1u;
+        g_muted = 0u;
+        muni_bass_note_off(&g_bass);
     } else {
+        muni_bass_note_off(&g_bass);
         g_muted = 0u;
         muni_osc_set_frequency_millihz(&g_osc, 440000u);
     }
@@ -284,6 +299,8 @@ void mu_audio_set_gain_percent(uint32_t percent)
 {
     if (percent > 25u) percent = 25u;
     muni_osc_set_gain(&g_osc, (uint16_t)(percent * 32767u / 100u), 64u);
+    /* Bass voice is scaled with the same conservative output cap in the callback. */
+    g_bass_gain_q15 = (uint16_t)(percent * 32767u / 100u);
 }
 void mu_audio_set_mute(int mute) { g_muted = mute ? 1u : 0u; }
 uint32_t mu_audio_output_blocks(void) { return g_out_blocks; }

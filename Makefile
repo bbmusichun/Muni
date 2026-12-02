@@ -17,6 +17,8 @@ dsp-test:
 	mkdir -p build
 	cc -std=c99 -O2 -Wall -Wextra -Werror -Idsp -o build/test_oscillator tests/test_oscillator.c dsp/oscillator.c
 	./build/test_oscillator
+	cc -std=c99 -O2 -Wall -Wextra -Werror -Idsp -o build/test_synth_bass tests/test_synth_bass.c dsp/synth_bass.c
+	./build/test_synth_bass
 
 pitch-test:
 	mkdir -p build

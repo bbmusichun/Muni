@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This build checks the Mini Universe audio path and provides an optional
-monophonic bass-to-sine test. It is not yet a full synthesizer or effects
-firmware.
+This build checks the Mini Universe audio path and provides an monophonic bass-to-synth test. The internal voice is a band-limited saw,
+one-pole low-pass filter and attack/decay/sustain/release envelope; it is an
+MVP voice, not a finished multi-voice instrument.
 
 ## Signal path
 
@@ -57,7 +57,8 @@ console. Available commands:
   amplifier-enable state, tracking mode, pitch, and confidence.
 - `tone 440` — return to a fixed sine frequency in Hz (20..2000).
 - `mode tone` — fixed 440 Hz reference tone.
-- `mode track` — track a monophonic bass note and make the output sine follow it.
+- `mode synth` — track a monophonic bass note and play the internal synth-bass voice.
+- `mode track` — compatibility alias for `mode synth`.
 - `gain 5` — set output gain in percent (0..25).
 - `mute on` / `mute off` — mute/unmute the generated tone.
 - `status` — existing boot, USB and control diagnostics.
@@ -71,7 +72,7 @@ console. Available commands:
 3. Apply a low-level bass signal to the input. `in_peak` should respond.
 4. Send `mode track` and pluck the open low E string. Expect
    `pitch_valid=1`, `pitch_mHz` near `41200`, and a high confidence value.
-   The output sine should follow the detected pitch.
+   The synthesized bass voice should follow the detected pitch; it should fade out after the string is muted.
 5. Send `mode tone` to return to the fixed reference tone.
 
 ## Troubleshooting
@@ -92,8 +93,8 @@ console. Available commands:
    volume very low.
 2. Connect USB power and open the `MU-AUDIO-TEST` CDC serial port.
 3. Confirm the status values above before raising gain.
-4. Apply a low-level bass signal, then test `mode track`.
-5. Record the `audio` command output and whether the sine follows the notes.
+4. Apply a low-level bass signal, then test `mode synth`.
+5. Record the `audio` command output and whether the synthesized bass follows the notes.
 
 No firmware write is performed by CI. The flash script is invoked without
 `--write`, which is a dry run. The first physical install must be explicitly

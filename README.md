@@ -35,9 +35,8 @@ and the documented active-high amplifier enable on PA9. The initial test tone
 is 440 Hz at approximately 3.1% full scale.
 
 The serial console commands are documented in
-[docs/AUDIO-TEST.md](docs/AUDIO-TEST.md). The optional `mode track` setting
-uses the fixed-point YIN tracker to make the output sine follow a monophonic
-bass signal. Low-B0, low-E1 and strong-second-harmonic cases pass host tests; live
+[docs/AUDIO-TEST.md](docs/AUDIO-TEST.md). The `mode synth` uses the fixed-point YIN tracker to control an internal
+band-limited saw bass voice with a low-pass filter and amplitude envelope. Low-B0, low-E1 and strong-second-harmonic cases pass host tests; live
 pedal input remains unverified.
 
 ## Build and tests
@@ -45,7 +44,7 @@ pedal input remains unverified.
 ```sh
 make test          # oscillator, pitch tracker, controls and packaging tests
 make control_demo  # known-good control/USB-CDC diagnostic
-make audio_test    # I2S sine output, input telemetry and optional bass tracking
+make audio_test    # I2S output, input telemetry and internal synth-bass tracking
 ```
 
 See [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) for the latest verified
