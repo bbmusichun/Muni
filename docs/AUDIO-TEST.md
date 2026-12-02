@@ -32,7 +32,7 @@ The supported nominal range is approximately 30–459 Hz. It uses parabolic
 interpolation and a confidence threshold, and the analysis runs in the main
 loop every 16 input blocks rather than in the audio interrupt.
 
-The host tests pass for low E1 (41.203 Hz), A1, E2, A2, E4, G4 and a low-E
+The host tests pass for low B0 (30.868 Hz), low E1 (41.203 Hz), A1, E2, A2, E4, G4 and a low-E
 signal with a strong second harmonic. The host test tolerance is 1.5%.
 This does not prove that the Mini Universe's analog input or the tracker works
 on a physical bass signal.

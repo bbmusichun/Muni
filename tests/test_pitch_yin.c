@@ -37,7 +37,7 @@ int main(void)
     int16_t window[MUNI_PITCH_WINDOW];
     uint32_t hz, i;
     uint16_t confidence;
-    CHECK(check_frequency(41.203, 0.0) == 0);
+    CHECK(check_frequency(30.868, 0.0) == 0); /* low B0 */\n    CHECK(check_frequency(41.203, 0.0) == 0);
     CHECK(check_frequency(55.0, 0.0) == 0);
     CHECK(check_frequency(82.407, 0.0) == 0);
     CHECK(check_frequency(110.0, 0.0) == 0);
