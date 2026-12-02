@@ -5,6 +5,7 @@
  */
 #include "mu_audio.h"
 #include "../../dsp/oscillator.h"
+#include "../../dsp/pitch_yin.h"
 #include "fm1_irq.h"
 #include "fm1_time.h"
 #include "fm1_sys.h"
@@ -122,6 +123,13 @@ int syscfg_write(uint16_t id, void *buf, uint16_t len)
 
 static struct iis_platform_data g_iis;
 static muni_osc_t g_osc;
+static muni_pitch_yin_t g_pitch;
+static int16_t g_pitch_window[MUNI_PITCH_WINDOW];
+static volatile uint32_t g_pitch_frequency_millihz, g_pitch_confidence;
+static volatile uint8_t g_track_mode, g_pitch_valid;
+static uint8_t g_pitch_invalid, g_decim_count;
+static int32_t g_decim_sum;
+static uint32_t g_pitch_next_block;
 static volatile uint32_t g_out_blocks, g_in_blocks, g_in_peak;
 static volatile uint8_t g_ready, g_muted, g_amp_enabled;
 static volatile uint32_t g_amp_enable_at;
@@ -152,6 +160,12 @@ static void mu_iis_input(void *priv, uint8_t *data, int len, uint8_t channel)
         int32_t v = src[i];
         uint32_t a = (uint32_t)(v < 0 ? -(int64_t)v : v);
         if (a > peak) peak = a;
+        g_decim_sum += (int32_t)(v >> 8);
+        if (++g_decim_count == 4u) {
+            muni_pitch_yin_push(&g_pitch, (int16_t)(g_decim_sum / 4));
+            g_decim_sum = 0;
+            g_decim_count = 0;
+        }
     }
     g_in_peak = peak;
     g_in_blocks++;
@@ -167,6 +181,8 @@ int mu_audio_init(void)
     *pa_die |= MU_PA9_BIT;
 
     muni_osc_init(&g_osc, MU_IIS_RATE);
+    muni_pitch_yin_init(&g_pitch);
+    g_pitch_next_block = 16u;
     muni_osc_set_frequency_millihz(&g_osc, 440000u);
     muni_osc_set_gain(&g_osc, 1024u, 0u);
 
@@ -203,12 +219,66 @@ void mu_audio_poll(uint32_t now_ms)
         *(volatile uint32_t *)0x00050000u |= MU_PA9_BIT;
         g_amp_enabled = 1u;
     }
+
+    /* Run YIN in the main loop, not in the audio IRQ. */
+    if (g_track_mode && g_in_blocks >= g_pitch_next_block) {
+        uint32_t irq_state = fm1_icfg();
+        uint32_t detected = 0;
+        uint16_t confidence = 0;
+        int have_window;
+        fm1_irq_off();
+        have_window = muni_pitch_yin_snapshot(&g_pitch, g_pitch_window);
+        fm1_icfg_set(irq_state);
+        g_pitch_next_block = g_in_blocks + 16u;
+
+        if (have_window &&
+            muni_pitch_yin_detect(g_pitch_window, &detected, &confidence) &&
+            confidence >= 700u) {
+            if (!g_pitch_valid || !g_pitch_frequency_millihz)
+                g_pitch_frequency_millihz = detected;
+            else
+                g_pitch_frequency_millihz +=
+                    ((int32_t)detected - (int32_t)g_pitch_frequency_millihz) / 2;
+            g_pitch_confidence = confidence;
+            g_pitch_valid = 1u;
+            g_pitch_invalid = 0u;
+            g_muted = 0u;
+            muni_osc_set_frequency_millihz(&g_osc, g_pitch_frequency_millihz);
+        } else {
+            if (g_pitch_invalid < 255u) g_pitch_invalid++;
+            if (g_pitch_invalid >= 3u) {
+                g_pitch_valid = 0u;
+                g_pitch_confidence = 0u;
+                g_muted = 1u;
+            }
+        }
+    }
 }
 void mu_audio_set_frequency(uint32_t hz)
 {
     if (hz < 20u) hz = 20u;
     if (hz > 2000u) hz = 2000u;
+    g_track_mode = 0u;
+    g_pitch_valid = 0u;
+    g_pitch_frequency_millihz = 0u;
+    g_pitch_confidence = 0u;
+    g_muted = 0u;
     muni_osc_set_frequency_millihz(&g_osc, hz * 1000u);
+}
+void mu_audio_set_track_mode(int track)
+{
+    g_track_mode = track ? 1u : 0u;
+    g_pitch_valid = 0u;
+    g_pitch_invalid = 0u;
+    g_pitch_frequency_millihz = 0u;
+    g_pitch_confidence = 0u;
+    g_pitch_next_block = g_in_blocks + 16u;
+    if (g_track_mode) {
+        g_muted = 1u;
+    } else {
+        g_muted = 0u;
+        muni_osc_set_frequency_millihz(&g_osc, 440000u);
+    }
 }
 void mu_audio_set_gain_percent(uint32_t percent)
 {
@@ -221,3 +291,7 @@ uint32_t mu_audio_input_blocks(void) { return g_in_blocks; }
 uint32_t mu_audio_input_peak(void) { return g_in_peak; }
 int mu_audio_ready(void) { return g_ready ? 1 : 0; }
 int mu_audio_amp_enabled(void) { return g_amp_enabled ? 1 : 0; }
+int mu_audio_track_mode(void) { return g_track_mode ? 1 : 0; }
+int mu_audio_pitch_valid(void) { return g_pitch_valid ? 1 : 0; }
+uint32_t mu_audio_pitch_millihz(void) { return g_pitch_frequency_millihz; }
+uint32_t mu_audio_pitch_confidence(void) { return g_pitch_confidence; }
