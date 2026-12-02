@@ -41,7 +41,7 @@ The serial console commands are documented in
 ## Build and tests
 
 ```sh
-make test          # host DSP, controls and packaging tests
+make test          # oscillator, pitch tracker, controls and packaging tests
 make control_demo  # known-good control/USB-CDC diagnostic
 make audio_test    # I2S sine-output and input-telemetry test candidate
 ```

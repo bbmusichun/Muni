@@ -2,20 +2,20 @@
 
 ## Latest CI run
 
-- Workflow: [Muni CI run 46871191362](https://github.com/bbmusichun/Muni/actions/runs/46871191362)
-- Commit tested: `1d71893888b0665571897e17956e97c500ed72d7`
+- Workflow: [Muni CI run 46871978048](https://github.com/bbmusichun/Muni/actions/runs/46871978048)
+- Commit tested: `997c3ba854e4bfecc946d8e4cecf898c1f4bc9f5`
 - Overall result: success
-- Host tests: success
+- Host tests: success (oscillator, YIN pitch tracker, controls and packaging)
 - Firmware build: success
 - UBOOT image checks: dry-run success for both images
-- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46871191362/artifacts/15597684379)
+- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46871978048/artifacts/15597403384)
 
-## Audio test image
+## Audio and bass-tracking image
 
-- Raw `audio_test.bin`: 15,952 bytes
+- Raw `audio_test.bin`: 17,004 bytes
 - Packaged `audio_test_apparea.bin`: 647,168 bytes (158 x 4 KiB sectors)
 - Packaged SHA-256:
-  `d2d887cf4ea96265d861c35c61151143459ef7015db710ce8493a91043e01320`
+  `7a5b9062a4c2c96b523cc20d1a7c78f4965cf4148c3ed75a283108276fedadb1`
 - Allowed write window if later authorized:
   `[0x4000, 0xA2000)`
 - Dry-run output: image and pinned loader checks passed.
@@ -30,12 +30,13 @@
 
 ## Evidence level
 
-- Host-tested: oscillator, control decoder and app packaging tests.
+- Host-tested: oscillator, YIN pitch tracker (including low E1 and strong
+  second harmonic), control decoder and app packaging tests.
 - Build-tested: both target firmware images compiled with pi32v2 LLVM.
 - Package-tested: both application-area images passed the flasher's dry-run
   checks against the pinned loader.
 - Hardware-tested: **not yet** for the new audio firmware. No claim is made
-  that the sine tone or input capture has been heard/measured on the physical
-  Mini Universe.
+  that the sine tone, bass input capture or live pitch tracking has been
+  heard/measured on the physical Mini Universe.
 
 The CI dry-run did not connect to a pedal and did not write flash.
