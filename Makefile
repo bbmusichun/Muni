@@ -10,6 +10,9 @@ vendor:
 control_demo: toolchain vendor
 	sh scripts/build_app.sh apps/control_demo control_demo
 
+audio_test: toolchain vendor
+	sh scripts/build_audio_test.sh
+
 dsp-test:
 	mkdir -p build
 	cc -std=c99 -O2 -Wall -Wextra -Werror -Idsp -o build/test_oscillator tests/test_oscillator.c dsp/oscillator.c
