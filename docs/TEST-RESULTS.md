@@ -1,14 +1,14 @@
 # Build and test evidence
 
-## Latest CI run
+## Latest verified CI run
 
-- Workflow: [Muni CI run 46872360521](https://github.com/bbmusichun/Muni/actions/runs/46872360521)
-- Commit tested: `c19a37796f64ef3c37de3f516b2d83621f276938`
+- Workflow: [Muni CI run 46872529531](https://github.com/bbmusichun/Muni/actions/runs/46872529531)
+- Commit tested: `646846e821ad4866d16365883ae19fa47580a437`
 - Overall result: success
 - Host tests: success (oscillator, YIN pitch tracker, controls and packaging)
 - Firmware build: success
 - UBOOT image checks: dry-run success for both images
-- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46872360521/artifacts/15599320918)
+- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46872529531/artifacts/15597274148)
 
 ## Audio and bass-tracking image
 
@@ -16,7 +16,7 @@
 - Packaged `audio_test_apparea.bin`: 647,168 bytes (158 x 4 KiB sectors)
 - Packaged SHA-256:
   `7a5b9062a4c2c96b523cc20d1a7c78f4965cf4148c3ed75a283108276fedadb1`
-- Allowed write window if later authorized:
+- Allowed write window for this payload:
   `[0x4000, 0xA2000)`
 - Dry-run output: image and pinned loader checks passed.
 

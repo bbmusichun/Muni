@@ -227,7 +227,7 @@ static void command(char *line)
     int ok, ok2;
     if (word(&p, "help")) {
         #ifdef MU_AUDIO_TEST
-        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ mode tone|track gain PCT mute on|off audio uboot yes reboot\\r\\n");
+        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ mode tone|track gain PCT mute on|off audio uboot yes reboot\r\n");
 #else
         puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N uboot yes reboot\\r\\n");
 #endif
