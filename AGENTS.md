@@ -20,7 +20,7 @@ Do not claim audio output, codec compatibility, USB host operation or MIDI routi
 ## Current development state
 - The imported control_demo is the known hardware-tested control/USB-CDC base from miniuniverse-open.
 - The portable oscillator is new Muni code and is host-testable independently.
-- No audio driver is integrated yet. The external codec identity and serial format must be confirmed before enabling the output.
+- The separate `audio_test` target uses the official JieLi WL82 I2S/ALNK0 driver bitcode and the documented Mini Universe PA4..PA9 audio pin roles. It is build-tested only; no physical audio output or input measurement has yet been confirmed. The exact converter part marking remains unverified.
 - USB device and USB host ports are distinct. Direct FM-1 connection requires confirming Mini Universe host-mode support, descriptors and power.
 
 ## Build and verification
