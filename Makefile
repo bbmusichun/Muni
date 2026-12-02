@@ -1,5 +1,5 @@
 # Muni — Mini Universe firmware
-.PHONY: toolchain vendor control_demo audio_test test dsp-test clean
+.PHONY: toolchain vendor control_demo audio_test test dsp-test pitch-test clean
 
 toolchain:
 	sh scripts/install_toolchain.sh
@@ -18,7 +18,12 @@ dsp-test:
 	cc -std=c99 -O2 -Wall -Wextra -Werror -Idsp -o build/test_oscillator tests/test_oscillator.c dsp/oscillator.c
 	./build/test_oscillator
 
-test: vendor dsp-test
+pitch-test:
+	mkdir -p build
+	cc -std=c99 -O2 -Wall -Wextra -Werror -Idsp -o build/test_pitch_yin tests/test_pitch_yin.c dsp/pitch_yin.c -lm
+	./build/test_pitch_yin
+
+test: vendor dsp-test pitch-test
 	mkdir -p build
 	cc -O1 -Wall -Wextra -Wno-unused-function -o build/test_controls tests/test_controls.c
 	./build/test_controls
