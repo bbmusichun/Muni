@@ -1,0 +1,9 @@
+#!/bin/sh
+# Build the Mini Universe audio test firmware using the official JieLi I2S bitcode.
+set -eu
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TC="${PI32V2_TOOLCHAIN:-$ROOT/.toolchain/current}"
+[ -f "$ROOT/vendor/iis.bc" ] || { echo "missing vendor/iis.bc; run python3 tools/probe_iis_sdk.py" >&2; exit 1; }
+mkdir -p "$ROOT/build"
+"$TC/bin/pi32v2-clang" -target pi32v2 -mcpu=ac791n -Os -c -x ir "$ROOT/vendor/iis.bc" -o "$ROOT/build/iis.o"
+EXTRA_OBJS="$ROOT/build/iis.o" PRODUCT=MU-AUDIO-TEST sh "$ROOT/scripts/build_app.sh" apps/audio_test audio_test

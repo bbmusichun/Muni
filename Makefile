@@ -1,5 +1,5 @@
 # Muni — Mini Universe firmware
-.PHONY: toolchain vendor control_demo test dsp-test clean
+.PHONY: toolchain vendor control_demo audio_test test dsp-test clean
 
 toolchain:
 	sh scripts/install_toolchain.sh

@@ -261,25 +261,25 @@ static void command(char *line)
 #ifdef MU_AUDIO_TEST
     } else if (word(&p, "tone")) {
         uint32_t hz = num(&p, &ok);
-        if (!ok || hz < 20u || hz > 2000u) { puts_("usage: tone 20..2000 (Hz)\\r\\n"); return; }
+        if (!ok || hz < 20u || hz > 2000u) { puts_("usage: tone 20..2000 (Hz)\r\n"); return; }
         mu_audio_set_frequency(hz);
-        puts_("tone updated\\r\\n");
+        puts_("tone updated\r\n");
     } else if (word(&p, "gain")) {
         uint32_t pct = num(&p, &ok);
-        if (!ok || pct > 25u) { puts_("usage: gain 0..25 (percent)\\r\\n"); return; }
+        if (!ok || pct > 25u) { puts_("usage: gain 0..25 (percent)\r\n"); return; }
         mu_audio_set_gain_percent(pct);
-        puts_("gain updated\\r\\n");
+        puts_("gain updated\r\n");
     } else if (word(&p, "mute")) {
         if (word(&p, "on")) mu_audio_set_mute(1);
         else if (word(&p, "off")) mu_audio_set_mute(0);
-        else { puts_("usage: mute on|off\\r\\n"); return; }
-        puts_("ok\\r\\n");
+        else { puts_("usage: mute on|off\r\n"); return; }
+        puts_("ok\r\n");
     } else if (word(&p, "audio")) {
         putn("audio_ready=", (uint32_t)mu_audio_ready());
         putn(" out_blocks=", mu_audio_output_blocks());
         putn(" in_blocks=", mu_audio_input_blocks());
         putn(" in_peak=", mu_audio_input_peak());
-        puts_("\\r\\n");
+        puts_("\r\n");
 #endif
     } else if (word(&p, "uboot")) {
         if (!word(&p, "yes")) { puts_("usage: uboot yes\r\n"); return; }
@@ -355,7 +355,7 @@ static void app_main(void)
 #ifdef MU_AUDIO_TEST
     {
         int ar = mu_audio_init();
-        puts_(ar == 0 ? "audio init ok\\r\\n" : "audio init failed\\r\\n");
+        puts_(ar == 0 ? "audio init ok\r\n" : "audio init failed\r\n");
     }
 #endif
     fm1_timer5_start(isr_timer5, 4);
