@@ -199,7 +199,7 @@ void mu_audio_irq(void) { iis_irq_handler(0u); }
 void fm1_alnk0_irq(void) { mu_audio_irq(); }
 void mu_audio_poll(uint32_t now_ms)
 {
-    if (g_ready && !g_amp_enabled && (int32_t)(now_ms - g_amp_enable_at) >= 0) {
+    if (g_ready && g_out_blocks >= 3u && !g_amp_enabled && (int32_t)(now_ms - g_amp_enable_at) >= 0) {
         *(volatile uint32_t *)0x00050000u |= MU_PA9_BIT;
         g_amp_enabled = 1u;
     }
@@ -220,3 +220,4 @@ uint32_t mu_audio_output_blocks(void) { return g_out_blocks; }
 uint32_t mu_audio_input_blocks(void) { return g_in_blocks; }
 uint32_t mu_audio_input_peak(void) { return g_in_peak; }
 int mu_audio_ready(void) { return g_ready ? 1 : 0; }
+int mu_audio_amp_enabled(void) { return g_amp_enabled ? 1 : 0; }

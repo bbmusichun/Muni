@@ -38,7 +38,7 @@ The audio build enumerates as `MU-AUDIO-TEST` and keeps the existing USB CDC
 console. Available commands:
 
 - `audio` — I2S init status, output callback count, input callback count and
-  input peak.
+  input peak and amplifier-enable state.
 - `tone 440` — set the sine frequency in Hz (20..2000).
 - `gain 5` — set output gain in percent (0..25).
 - `mute on` / `mute off` — mute/unmute the generated tone.

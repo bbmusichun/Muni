@@ -284,6 +284,7 @@ static void command(char *line)
         puts_("ok\r\n");
     } else if (word(&p, "audio")) {
         putn("audio_ready=", (uint32_t)mu_audio_ready());
+        putn(" amp_on=", (uint32_t)mu_audio_amp_enabled());
         putn(" out_blocks=", mu_audio_output_blocks());
         putn(" in_blocks=", mu_audio_input_blocks());
         putn(" in_peak=", mu_audio_input_peak());

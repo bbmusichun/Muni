@@ -12,4 +12,5 @@ uint32_t mu_audio_output_blocks(void);
 uint32_t mu_audio_input_blocks(void);
 uint32_t mu_audio_input_peak(void);
 int mu_audio_ready(void);
+int mu_audio_amp_enabled(void);
 #endif
