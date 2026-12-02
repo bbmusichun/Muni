@@ -35,15 +35,17 @@ and the documented active-high amplifier enable on PA9. The initial test tone
 is 440 Hz at approximately 3.1% full scale.
 
 The serial console commands are documented in
-[docs/AUDIO-TEST.md](docs/AUDIO-TEST.md):
-`audio`, `tone 440`, `gain 5`, `mute on`, and `mute off`.
+[docs/AUDIO-TEST.md](docs/AUDIO-TEST.md). The optional `mode track` setting
+uses the fixed-point YIN tracker to make the output sine follow a monophonic
+bass signal. Low-E1 and strong-second-harmonic cases pass host tests; live
+pedal input remains unverified.
 
 ## Build and tests
 
 ```sh
 make test          # oscillator, pitch tracker, controls and packaging tests
 make control_demo  # known-good control/USB-CDC diagnostic
-make audio_test    # I2S sine-output and input-telemetry test candidate
+make audio_test    # I2S sine output, input telemetry and optional bass tracking
 ```
 
 See [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) for the latest verified
@@ -63,10 +65,10 @@ See [docs/HARDWARE.md](docs/HARDWARE.md). In brief:
 | Milestone | Goal | Acceptance |
 |---|---|---|
 | M1 | Audio test on Mini Universe | audible clean tone; output callback counter advances |
-| M2 | Input telemetry validation | PA8 captures real instrument signal; measured levels and noise floor |
-| M3 | Bass pitch tracker | low-E tracking with latency and octave-error tests |
-| M4 | Pitch-to-sine | detected bass note drives the oscillator |
-| M5 | Richer synth and effects | resource-budgeted DSP blocks |
+| M2 | Bass input and pitch tracking | PA8 input and low-E tracking validated on the physical pedal |
+| M3 | Pitch-to-sine | detected bass pitch controls the output oscillator on hardware |
+| M4 | Synth engine | replace the reference sine with richer sound generation |
+| M5 | Effects and routing | resource-budgeted DSP blocks and USB/MIDI integration |
 
 ## Safety
 

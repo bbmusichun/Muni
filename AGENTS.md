@@ -25,7 +25,7 @@ Do not claim audio output, codec compatibility, USB host operation or MIDI routi
 
 ## Build and verification
 - Read README.md and docs/HARDWARE.md before changing hardware-facing code.
-- make dsp-test: host oscillator tests.\n- make pitch-test: YIN pitch tracker tests, including low E1 and a strong second harmonic.
+- make dsp-test: host oscillator tests.\n- make pitch-test: YIN pitch tracker tests, including low E1 and strong second harmonic.\n- make pitch-test: YIN pitch tracker tests, including low E1 and a strong second harmonic.
 - make test: DSP, controls and app-packaging tests.
 - make control_demo: cross-build the known diagnostic app with the pinned open toolchain.
 - make audio_test: cross-build the I2S audio test using the pinned JieLi SDK bitcode.
