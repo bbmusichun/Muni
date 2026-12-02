@@ -227,7 +227,7 @@ static void command(char *line)
     int ok, ok2;
     if (word(&p, "help")) {
         #ifdef MU_AUDIO_TEST
-        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ gain PCT mute on|off audio uboot yes reboot\\r\\n");
+        puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N tone HZ mode tone|track gain PCT mute on|off audio uboot yes reboot\\r\\n");
 #else
         puts_("help status ctl stream N adccfg div delay disc N cal crash leddim N uboot yes reboot\\r\\n");
 #endif
@@ -272,6 +272,11 @@ static void command(char *line)
         if (!ok || hz < 20u || hz > 2000u) { puts_("usage: tone 20..2000 (Hz)\r\n"); return; }
         mu_audio_set_frequency(hz);
         puts_("tone updated\r\n");
+    } else if (word(&p, "mode")) {
+        if (word(&p, "tone")) mu_audio_set_track_mode(0);
+        else if (word(&p, "track")) mu_audio_set_track_mode(1);
+        else { puts_("usage: mode tone|track\r\n"); return; }
+        puts_("ok\r\n");
     } else if (word(&p, "gain")) {
         uint32_t pct = num(&p, &ok);
         if (!ok || pct > 25u) { puts_("usage: gain 0..25 (percent)\r\n"); return; }
@@ -288,6 +293,10 @@ static void command(char *line)
         putn(" out_blocks=", mu_audio_output_blocks());
         putn(" in_blocks=", mu_audio_input_blocks());
         putn(" in_peak=", mu_audio_input_peak());
+        putn(" track=", (uint32_t)mu_audio_track_mode());
+        putn(" pitch_valid=", (uint32_t)mu_audio_pitch_valid());
+        putn(" pitch_mHz=", mu_audio_pitch_millihz());
+        putn(" pitch_conf=", mu_audio_pitch_confidence());
         puts_("\r\n");
 #endif
     } else if (word(&p, "uboot")) {
