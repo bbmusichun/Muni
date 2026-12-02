@@ -2,13 +2,13 @@
 
 ## Latest CI run
 
-- Workflow: [Muni CI run 46871978048](https://github.com/bbmusichun/Muni/actions/runs/46871978048)
-- Commit tested: `997c3ba854e4bfecc946d8e4cecf898c1f4bc9f5`
+- Workflow: [Muni CI run 46872360521](https://github.com/bbmusichun/Muni/actions/runs/46872360521)
+- Commit tested: `c19a37796f64ef3c37de3f516b2d83621f276938`
 - Overall result: success
 - Host tests: success (oscillator, YIN pitch tracker, controls and packaging)
 - Firmware build: success
 - UBOOT image checks: dry-run success for both images
-- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46871978048/artifacts/15597403384)
+- Artifact: [muni-firmware-images.zip](https://github.com/bbmusichun/Muni/actions/runs/46872360521/artifacts/15599320918)
 
 ## Audio and bass-tracking image
 
@@ -30,8 +30,8 @@
 
 ## Evidence level
 
-- Host-tested: oscillator, YIN pitch tracker (including low E1 and strong
-  second harmonic), control decoder and app packaging tests.
+- Host-tested: oscillator, YIN pitch tracker (low B0, low E1, A1, E2, A2,
+  E4, G4 and a strong second harmonic), control decoder and app packaging tests.
 - Build-tested: both target firmware images compiled with pi32v2 LLVM.
 - Package-tested: both application-area images passed the flasher's dry-run
   checks against the pinned loader.

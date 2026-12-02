@@ -37,7 +37,7 @@ is 440 Hz at approximately 3.1% full scale.
 The serial console commands are documented in
 [docs/AUDIO-TEST.md](docs/AUDIO-TEST.md). The optional `mode track` setting
 uses the fixed-point YIN tracker to make the output sine follow a monophonic
-bass signal. Low-E1 and strong-second-harmonic cases pass host tests; live
+bass signal. Low-B0, low-E1 and strong-second-harmonic cases pass host tests; live
 pedal input remains unverified.
 
 ## Build and tests
